@@ -1,8 +1,6 @@
-
 name: smart_shop_manager
 description: Smart Shop Manager - Inventory and Sales Management
 publish_to: 'none'
-
 version: 1.0.0+1
 
 environment:
@@ -11,7 +9,6 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-
   cupertino_icons: ^1.0.8
   firebase_core: ^3.13.0
   firebase_auth: ^5.5.2
