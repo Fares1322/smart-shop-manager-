@@ -1,5 +1,5 @@
 name: smart_shop_manager
-description: Smart Shop Manager - Inventory and Sales Management
+description: StockPro - Inventory and Sales Management
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -20,6 +20,16 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.14.4
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/stockpro_icon.png
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: assets/stockpro_icon.png
+  adaptive_icon_background: '#061A45'
+  adaptive_icon_foreground: assets/stockpro_icon.png
