@@ -25,5 +25,4 @@ dev_dependencies:
   flutter_lints: ^5.0.0
 
 flutter:
-  uses-material-desig
-  n: true
+  uses-material-design: true
