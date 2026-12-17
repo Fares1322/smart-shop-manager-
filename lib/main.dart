@@ -121,7 +121,7 @@ class _LoginPageState extends State<LoginPage> {
               child: loading ? const CircularProgressIndicator() : Text(register ? 'إنشاء حساب' : 'تسجيل الدخول'))),
             TextButton(onPressed: loading ? null : () => setState(() { register = !register; error = ''; }),
               child: Text(register ? 'لديك حساب؟ تسجيل الدخول' : 'ليس لديك حساب؟ إنشاء حساب جديد')),
-          ])))));
+          ]))))));
 }
 
 class HomePage extends StatelessWidget {
