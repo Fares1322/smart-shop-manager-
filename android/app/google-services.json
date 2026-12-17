@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "807443742936",
+    "project_id": "smart-shop-manager-91f19",
+    "storage_bucket": "smart-shop-manager-91f19.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:807443742936:android:06243f7957e56306cb97ad",
+        "android_client_info": {
+          "package_name": "com.smartshopmanager.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBkhN1DeQyW5pGjKyT56xpYe8-zxoVYf8A"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
