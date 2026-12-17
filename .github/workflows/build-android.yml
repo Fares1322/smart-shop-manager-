@@ -4,11 +4,12 @@ name: Build Android APK
 on:
   workflow_dispatch:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -19,24 +20,52 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Generate Android platform files
+      - name: Generate Android files
         run: flutter create --platforms=android --org com.smartshopmanager .
 
-      - name: Configure Google Services plugin
+      - name: Configure Firebase and Android
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          p = Path("android/app/build.gradle")
-          if not p.exists():
-              raise SystemExit("Expected android/app/build.gradle was not generated")
+          import re
+
+          app = Path("android/app")
+          groovy = app / "build.gradle"
+          kotlin = app / "build.gradle.kts"
+
+          gradle = kotlin if kotlin.exists() else groovy
+
+          if not gradle.exists():
+              raise SystemExit("Android Gradle file not found")
+
+          p = gradle
           s = p.read_text()
-          marker = 'plugins {'
-          if marker not in s:
-              raise SystemExit("Could not find Gradle plugins block")
-          plugin = '    id "com.google.gms.google-services" version "4.4.2"\\n'
-          if 'com.google.gms.google-services' not in s:
-              s = s.replace(marker, marker + '\\n' + plugin, 1)
+
+          if "com.google.gms.google-services" not in s:
+              if p.suffix == ".kts":
+                  plugin = '    id("com.google.gms.google-services") version "4.4.2"\n'
+              else:
+                  plugin = '    id "com.google.gms.google-services" version "4.4.2"\n'
+
+              s = re.sub(r'plugins\s*\{', lambda m: m.group(0) + '\n' + plugin, s, count=1)
+
+          s, count = re.subn(
+              r'(?m)^(\s*applicationId\s*(?:=\s*)?)["\'][^"\']+["\']',
+              r'\1"com.smartshopmanager.app"',
+              s,
+              count=1
+          )
+
+          if count == 0:
+              raise SystemExit("Could not set Android applicationId")
+
           p.write_text(s)
+
+          firebase = app / "google-services.json"
+          if not firebase.exists():
+              raise SystemExit("google-services.json is missing")
+
+          print("Android and Firebase configuration completed.")
           PY
 
       - name: Get dependencies
